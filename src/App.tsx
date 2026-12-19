@@ -1159,6 +1159,7 @@ export default function App() {
               snapshots={snapshots}
               pendingDiff={pendingDiff}
               chunkCount={chunkCount}
+              totalChunkRawBytes={totalChunkRawBytes}
               totalChunkStoredBytes={totalChunkStoredBytes}
               driveConnected={!needsAuth && Boolean(user)}
               driveEmail={user?.email ?? null}
@@ -1237,6 +1238,7 @@ export default function App() {
               totalChunkRawBytes={totalChunkRawBytes}
               totalChunkStoredBytes={totalChunkStoredBytes}
               snapshotCount={snapshots.length}
+              snapshots={snapshots}
               syncSettings={syncSettings}
               onUpdatePassphrase={handleUpdatePassphrase}
               onLockVault={handleLockVault}

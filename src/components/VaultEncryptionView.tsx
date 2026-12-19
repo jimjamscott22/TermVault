@@ -9,8 +9,9 @@ import {
   ShieldAlert,
   Unlock,
 } from 'lucide-react';
-import { SyncSettings } from '../types/backup';
+import { StoredSnapshot, SyncSettings } from '../types/backup';
 import { formatBytes } from '../services/cryptoEngine';
+import { StorageBreakdownChart } from './StorageBreakdownChart';
 
 interface VaultEncryptionViewProps {
   passphrase: string;
@@ -19,6 +20,7 @@ interface VaultEncryptionViewProps {
   totalChunkRawBytes: number;
   totalChunkStoredBytes: number;
   snapshotCount: number;
+  snapshots: StoredSnapshot[];
   syncSettings: SyncSettings;
   onUpdatePassphrase: (nextPassphrase: string) => Promise<void>;
   onLockVault: () => void;
@@ -35,6 +37,7 @@ export const VaultEncryptionView: React.FC<VaultEncryptionViewProps> = ({
   totalChunkRawBytes,
   totalChunkStoredBytes,
   snapshotCount,
+  snapshots,
   syncSettings,
   onUpdatePassphrase,
   onLockVault,
@@ -227,6 +230,20 @@ export const VaultEncryptionView: React.FC<VaultEncryptionViewProps> = ({
           </dl>
         </div>
       </div>
+
+      {/* Full-Width Storage Usage & Chunk Deduplication Visualization */}
+      <section
+        aria-label="Storage Usage Breakdown"
+        className="rounded-lg border border-[#222933] bg-[#12161C] p-6"
+      >
+        <StorageBreakdownChart
+          snapshots={snapshots}
+          totalChunkRawBytes={totalChunkRawBytes}
+          totalChunkStoredBytes={totalChunkStoredBytes}
+          chunkCount={chunkCount}
+          variant="full"
+        />
+      </section>
 
       {/* Host Configuration, Archive Import & Danger Zone */}
       <div className="grid gap-6 lg:grid-cols-12">

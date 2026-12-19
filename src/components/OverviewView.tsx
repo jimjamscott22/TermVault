@@ -15,13 +15,14 @@ import {
 } from '../types/backup';
 import { formatBytes } from '../services/cryptoEngine';
 import { TerminalConsole } from './TerminalConsole';
-import { ThroughputChart } from './ThroughputChart';
+import { StorageBreakdownChart } from './StorageBreakdownChart';
 
 interface OverviewViewProps {
   sources: SourceFile[];
   snapshots: StoredSnapshot[];
   pendingDiff: { added: string[]; modified: string[]; deleted: string[]; unchanged: string[] };
   chunkCount: number;
+  totalChunkRawBytes: number;
   totalChunkStoredBytes: number;
   driveConnected: boolean;
   driveEmail: string | null;
@@ -44,6 +45,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
   snapshots,
   pendingDiff,
   chunkCount,
+  totalChunkRawBytes,
   totalChunkStoredBytes,
   driveConnected,
   driveEmail,
@@ -290,19 +292,25 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           />
         </div>
 
-        <section className="flex flex-col justify-between rounded-lg border border-[#222933] bg-[#12161C] p-5 xl:col-span-5">
+        <section className="flex flex-col justify-between rounded-lg border border-[#222933] bg-[#12161C] p-5 xl:col-span-5 min-w-0">
           <div>
             <h3 className="text-sm font-semibold text-[#E6EDF3]">
-              Deduplication &amp; Delta Efficiency
+              Deduplication &amp; Storage Breakdown
             </h3>
             <p className="mt-1 text-xs text-[#8B949E]">
-              Compares full logical dataset size against actual compressed AES-256-GCM delta blocks
-              written per snapshot.
+              Compares raw logical dataset size against deduplicated AES-256-GCM chunks written per
+              snapshot.
             </p>
           </div>
 
           <div className="mt-4">
-            <ThroughputChart snapshots={snapshots} />
+            <StorageBreakdownChart
+              snapshots={snapshots}
+              totalChunkRawBytes={totalChunkRawBytes}
+              totalChunkStoredBytes={totalChunkStoredBytes}
+              chunkCount={chunkCount}
+              variant="compact"
+            />
           </div>
         </section>
       </div>
